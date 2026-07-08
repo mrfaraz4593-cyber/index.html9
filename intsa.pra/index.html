@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anas PUBG Store | Premium Gaming Marketplace</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS STYLE SECTION */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0b0c10;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Top Bar Status */
+        .top-status-bar {
+            background-color: #000000;
+            text-align: center;
+            padding: 8px 0;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: #45a29e;
+            border-bottom: 1px solid #1f2833;
+        }
+        .status-dot {
+            height: 8px;
+            width: 8px;
+            background-color: #2ed573;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+            box-shadow: 0 0 8px #2ed573;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.7; }
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #1f2833;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #f39c12;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+        .logo span { color: #f39c12; }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+        .nav-links li { margin: 0 15px; }
+        .nav-links a {
+            text-decoration: none;
+            color: #c5c6c7;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover { color: #f39c12; }
+
+        .btn-join {
+            background-color: transparent;
+            border: 2px solid #f39c12;
+            color: #f39c12;
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .btn-join:hover {
+            background-color: #f39c12;
+            color: #0b0c10;
+            box-shadow: 0 0 15px #f39c12;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.9)), url('https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcSZ5vDjKhUrk_NkmY6HC6Hu3kSfXXrs_BScFe0Enju9Mm9JM9nNjLo6FEc8YxFRJKC_fgfvPfFUaCFVKdg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.8rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px #f39c12;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin: 0 auto 30px auto;
+            color: #c5c6c7;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: #f39c12;
+            color: #0b0c10;
+            padding: 14px 35px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 5px;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px rgba(243, 156, 18, 0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #e67e22;
+            box-shadow: 0 0 20px #f39c12;
+        }
+
+        /* Professional Features Section */
+        .features-grid {
+            display: flex;
+            justify-content: space-around;
+            background-color: #1f2833;
+            padding: 40px 8%;
+            text-align: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #45a29e;
+        }
+        .feature-box h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: #f39c12;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+        .feature-box p {
+            font-size: 14px;
+            color: #c5c6c7;
+        }
+
+        /* Shop Section */
+        .games-section { padding: 60px 8% 40px 8%; }
+        .games-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            border-left: 5px solid #f39c12;
+            padding-left: 15px;
+        }
+
+        .cards-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .game-card {
+            background-color: #1f2833;
+            flex: 1;
+            min-width: 280px;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #2f3e46;
+            position: relative;
+        }
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(243, 156, 18, 0.15);
+        }
+
+        .tag-hot {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #e74c3c;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 3px;
+            text-transform: uppercase;
+        }
+
+        .card-img { height: 180px; background-size: cover; background-position: center; }
+        .card-uc { background-image: url('https://images.unsplash.com/photo-1560253023-3ec5d502959f?q=80&w=600'); }
+
+        .card-body { padding: 25px; text-align: center; }
+        .card-body h3 { font-family: 'Orbitron', sans-serif; margin-bottom: 10px; }
+        .price { font-size: 26px; color: #f39c12; font-weight: bold; margin-bottom: 15px; }
+        .details { font-size: 13px; color: #c5c6c7; margin-bottom: 20px; }
+
+        .buy-btn {
+            display: block;
+            width: 100%;
+            background-color: #2ed573;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: background 0.3s;
+        }
+        .buy-btn:hover { background-color: #26af5f; }
+
+        /* Checkout Form */
+        .contact-section { padding: 40px 8%; background-color: #0b0c10; }
+        .contact-container {
+            display: flex;
+            background-color: #1f2833;
+            padding: 40px;
+            border-radius: 8px;
+            gap: 40px;
+            border: 1px solid #45a29e;
+            flex-wrap: wrap;
+        }
+
+        .contact-info, .contact-form { flex: 1; min-width: 300px; }
+        .contact-info h2, .contact-form h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #f39c12;
+            margin-bottom: 20px;
+        }
+
+        .payment-methods { margin-top: 25px; display: flex; gap: 10px; }
+        .badge {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        .jc { background-color: #9b59b6; color: white; }
+        .ep { background-color: #2ecc71; color: white; }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            background-color: #0b0c10;
+            border: 1px solid #45a29e;
+            color: white;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+        input:focus, select:focus { border-color: #f39c12; outline: none; }
+
+        /* Order Tracking Widget Section */
+        .tracking-section {
+            padding: 40px 8%;
+            background-color: #0f1115;
+            text-align: center;
+        }
+        .tracking-box {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #1f2833;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px dashed #f39c12;
+        }
+        .tracking-box h3 { font-family: 'Orbitron', sans-serif; color: #ffffff; margin-bottom: 15px;}
+
+        /* Reviews / Testimonials Section */
+        .reviews-section { padding: 60px 8%; background-color: #0b0c10; }
+        .reviews-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #ffffff;
+        }
+        .reviews-grid {
+            display: flex;
+            gap: 20px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .review-card {
+            background-color: #1f2833;
+            padding: 25px;
+            border-radius: 6px;
+            flex: 1;
+            min-width: 280px;
+            border-top: 3px solid #2ed573;
+        }
+        .review-card p { font-size: 14px; color: #c5c6c7; font-style: italic; margin-bottom: 15px; }
+        .review-user { font-weight: bold; color: #f39c12; font-size: 15px; }
+
+        /* Login Modal PopUp */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 200;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: #1f2833;
+            padding: 40px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+            border: 2px solid #f39c12;
+            position: relative;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(243, 156, 18, 0.3);
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            color: #c5c6c7;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        .close-btn:hover { color: #f39c12; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Live Server Status -->
+    <div class="top-status-bar">
+        <span class="status-dot"></span> MIDASBUY API SERVER: CONNECTED & ONLINE
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">ANAS <span>PUBG STORE</span></div>
+        <ul class="nav-links">
+            <li><a href="#shop">Store</a></li>
+            <li><a href="#order">Checkout</a></li>
+            <li><a href="#tracking">Track Order</a></li>
+            <li><button class="btn-join" id="loginTrigger">Login / Register</button></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>ANAS PUBG STORE</h1>
+            <p>Pakistan's elite automation platform for UC, Royal Pass upgrades, and Character Bundles. Faster than ever.</p>
+            <div class="explore-buttons">
+                <a href="#shop" class="btn-primary">Explore Products</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trust Feature Bar -->
+    <section class="features-grid">
+        <div class="feature-box">
+            <h4>⚡ Instant Delivery</h4>
+            <p>Transfer within 2-5 minutes automatically.</p>
+        </div>
+        <div class="feature-box">
+            <h4>🔒 Anti-Ban Safe</h4>
+            <p>100% official Midasbuy partner logs.</p>
+        </div>
+        <div class="feature-box">
+            <h4>💬 24/7 Support</h4>
+            <p>Dedicated customer help center via WhatsApp.</p>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section class="games-section" id="shop">
+        <h2>Premium Catalog</h2>
+        <div class="cards-container">
+            <!-- 60 UC Card -->
+            <div class="game-card">
+                <div class="card-img card-uc"></div>
+                <div class="card-body">
+                    <h3>60 UC Pack</h3>
+                    <div class="price">Rs. 250</div>
+                    <p class="details">Instant verification via Player Character ID.</p>
+                    <button class="buy-btn open-modal-btn">Purchase Bundle</button>
+                </div>
+            </div>
+            
+            <!-- Royal Pass Card -->
+            <div class="game-card" style="border: 1px solid #e74c3c;">
+                <span class="tag-hot">Popular</span>
+                <div class="card-img card-uc" style="filter: hue-rotate(150deg);"></div>
+                <div class="card-body">
+                    <h3 style="color: #e74c3c;">Elite Royal Pass</h3>
+                    <div class="price" style="color: #e74c3c;">Rs. 1,450</div>
+                    <p class="details">Immediate activation of premium season passes.</p>
+                    <button class="buy-btn open-modal-btn" style="background-color: #e74c3c;">Purchase Upgrade</button>
+                </div>
+            </div>
+
+            <!-- Growth Pack Card -->
+            <div class="game-card" style="border: 1px solid #3498db;">
+                <div class="card-img card-uc" style="filter: hue-rotate(240deg);"></div>
+                <div class="card-body">
+                    <h3 style="color: #3498db;">Growth Pack</h3>
+                    <div class="price" style="color: #3498db;">Rs. 950</div>
+                    <p class="details">High ROI investment return bundle on account levels.</p>
+                    <button class="buy-btn open-modal-btn" style="background-color: #3498db;">Purchase Pack</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Order Tracking Area -->
+    <section class="tracking-section" id="tracking">
+        <div class="tracking-box">
+            <h3>🔍 Live Order Status Tracker</h3>
+            <p style="color:#c5c6c7; font-size: 14px; margin-bottom: 15px;">Apna order verify karne ke liye niche apni PUBG Character ID dalein:</p>
+            <input type="text" id="trackInput" placeholder="Enter Character ID (e.g., 511224)">
+            <button class="btn-primary" id="trackBtn" style="padding: 10px 20px; font-size:14px; width: 100%;">Check Status</button>
+            <div id="trackResult" style="margin-top:15px; font-weight:bold; color:#2ed573;"></div>
+        </div>
+    </section>
+
+    <!-- Checkout Section -->
+    <section class="contact-section" id="order">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Secure Gateway</h2>
+                <p>Fill out the required information to initiate data processing. Payments processed natively via secure Pakistani networks.</p>
+                <div class="payment-methods">
+                    <span class="badge jc">JazzCash Gateway</span>
+                    <span class="badge ep">EasyPaisa Gateway</span>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h2>Order Invoice Details</h2>
+                <form id="checkoutForm">
+                    <input type="text" placeholder="PUBG Player Character ID" required>
+                    <input type="text" placeholder="Full Registered Name" required>
+                    <select required>
+                        <option value="" disabled selected>Choose Product Package</option>
+                        <option value="60_uc">60 UC Pack - Rs. 250</option>
+                        <option value="royal_pass">Elite Royal Pass - Rs. 1,450</option>
+                        <option value="growth_pack">Growth Pack - Rs. 950</option>
+                    </select>
+                    <select required>
+                        <option value="" disabled selected>Select Payment Vendor</option>
+                        <option value="easypaisa">EasyPaisa</option>
+                        <option value="jazzcash">JazzCash</option>
+                    </select>
+                    <input type="text" placeholder="Account Wallet Phone Number" required>
+                    <button type="submit" class="btn-primary" style="width:100%;">Process Invoice</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Verified Reviews Section -->
+    <section class="reviews-section">
+        <h2>What Gamers Say</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <p>"Bhai 2 minute me UC account me transfer ho gyi thi. Highly recommended store!"</p>
+                <div class="review-user">★ Zeeshan Khan (Karachi)</div>
+            </div>
+            <div class="review-card">
+                <p>"Best store in Pakistan. Growth pack secure tarike se mil gya bina kisi issue ke."</p>
+                <div class="review-user">★ Asad Ali (Lahore)</div>
+            </div>
+            <div class="review-card">
+                <p>"JazzCash payment system fast hai, trustworthy admin team."</p>
+                <div class="review-user">★ Hamza 07 (Islamabad)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Popup Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <h2>Anas Secure Access</h2>
+            <form id="authForm">
+                <input type="email" placeholder="Verified Email Address" required>
+                <input type="password" placeholder="Account Security Password" required>
+                <button type="submit" class="btn-primary" style="width:100%;">Authorize Access</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Anas PUBG Store Corporate. Documented Partner of Global Redemption Networks.</p>
+    </footer>
+
+    <!-- JAVASCRIPT ACTIVE LOGIC -->
+    <script>
+        const modal = document.getElementById('loginModal');
+        const loginTrigger = document.getElementById('loginTrigger');
+        const closeModal = document.getElementById('closeModal');
+        const buyButtons = document.querySelectorAll('.open-modal-btn');
+        const trackBtn = document.getElementById('trackBtn');
+        const trackInput = document.getElementById('trackInput');
+        const trackResult = document.getElementById('trackResult');
+
+        loginTrigger.addEventListener('click', () => {
+            modal.style.display = 'flex';
+        });
+
+        buyButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                alert('Anas PUBG Store: Please log into your security account first!');
+                modal.style.display = 'flex';
+            });
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        document.getElementById('authForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Authorization Accepted! Access granted.');
+            modal.style.display = 'none';
+        });
+
+        document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Order Request Transmitted! Server is waiting for transaction confirmation.');
+        });
+
+        // Simple Active Tracker Logic
+        trackBtn.addEventListener('click', () => {
+            if(trackInput.value.trim() === "") {
+                alert("Please valid Character ID enter karein.");
+                return;
+            }
+            trackResult.innerText = "Searching Server Database...";
+            setTimeout(() => {
+                trackResult.innerText = "🟢 Status: No Active Pending Orders Found (All Transferred Successfully!)";
+            }, 1200);
+        });
+    </script>
+</body>
+</html>
